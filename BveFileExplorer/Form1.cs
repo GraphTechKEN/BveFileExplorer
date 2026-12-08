@@ -312,8 +312,8 @@ namespace BveFileExplorer
             // 無効化するボタン
             foreach (Control c in new Control[] {
                 btnOpenScenarioFile, btnOpenVehicleFile, btnOpenVehicleDirectory,
-                btnBootBVE5, btnBve5BootChooseVehicle, btnBve5BootChooseMap,
-                btnBootBVE6, btnBve6BootChooseVehicle, btnBve6BootChooseMap,
+                btnBootBVE5, btnBve5BootChooseVehicle, btnBve5BootChooseMap, btnBve5BootChooseBoth,
+                btnBootBVE6, btnBve6BootChooseVehicle, btnBve6BootChooseMap, btnBve6BootChooseBoth,
                 btnPerfoemanceCurveOpen, btnPerfoemanceCurveDirectory,
                 btnParametersOpen, btnParametersDirectory,
                 btnPanelOpen, btnPanelDirectory,
@@ -552,6 +552,10 @@ namespace BveFileExplorer
         private void btnBve5BootChooseMap_Click(object sender, EventArgs e) => BootBve(strBve5Path, CreateTempScenario("Route", CurrentMapFilePath()), "BVE5");
 
         private void btnBve6BootChooseMap_Click(object sender, EventArgs e) => BootBve(strBve6Path, CreateTempScenario("Route", CurrentMapFilePath()), "BVE6");
+
+        private void btnBve5BootChooseBoth_Click(object sender, EventArgs e) => BootBve(strBve5Path, CreateTempScenarioBoth(), "BVE5");
+
+        private void btnBve6BootChooseBoth_Click(object sender, EventArgs e) => BootBve(strBve6Path, CreateTempScenarioBoth(), "BVE6");
 
         private void BootBve(string exePath, string scenarioFile, string label)
         {

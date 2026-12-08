@@ -132,6 +132,7 @@ namespace BveFileExplorer
                 SetAts64ControlsVisible(true);
                 ShowAts64Plugin();
             }
+            UpdateBootBothButtons();
 
             if (error > 0)
             {

@@ -1,5 +1,6 @@
 using BveFileExplorer.Properties;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -145,6 +146,7 @@ namespace BveFileExplorer
             ShowEntryList(_vehicleList, scenario.VehicleFilesList);
             ShowEntryList(_routeList, scenario.MapFilesList);
             ShowScenarioMaps();
+            UpdateBootBothButtons();
             FlushMessages();
         }
 
@@ -249,12 +251,48 @@ namespace BveFileExplorer
         private string TempScenarioPath() => scenario.FilePath + ".tmp.txt";
 
         /// <summary>
+        /// 「選択車両とマップで起動」ボタンの有効/無効。
+        /// 車両かマップのどちらかが複数定義されているときだけ意味があるので、そのときに有効にする。
+        /// </summary>
+        private void UpdateBootBothButtons()
+        {
+            bool multiple = scenario != null && (scenario.VehicleFilesCount > 1 || scenario.MapFilesCount > 1);
+            btnBve5BootChooseBoth.Enabled = multiple && btnBootBVE5.Enabled;
+            btnBve6BootChooseBoth.Enabled = multiple && btnBootBVE6.Enabled;
+        }
+
+        /// <summary>
         /// シナリオファイルの key(Vehicle または Route)だけを targetFilePath に差し替えた
         /// 一時シナリオファイルを作成し、そのパスを返す。元のシナリオファイルは変更しない。
         /// </summary>
         private string CreateTempScenario(string key, string targetFilePath)
         {
-            if (scenario?.FilePath == null || string.IsNullOrEmpty(targetFilePath)) return null;
+            if (string.IsNullOrEmpty(targetFilePath)) return null;
+            return CreateTempScenario(new Dictionary<string, string> { { key, targetFilePath } });
+        }
+
+        /// <summary>
+        /// 選択中の車両ファイルとマップファイルの両方に差し替えた一時シナリオファイルを作成する
+        /// </summary>
+        private string CreateTempScenarioBoth()
+        {
+            string vehiclePath = cbxVehicle.Text;
+            string mapPath = CurrentMapFilePath();
+            if (!File.Exists(vehiclePath) || !File.Exists(mapPath))
+            {
+                MessageBox.Show("選択中の車両ファイルまたはマップファイルが見つかりません。", "起動できません",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+            return CreateTempScenario(new Dictionary<string, string> { { "Vehicle", vehiclePath }, { "Route", mapPath } });
+        }
+
+        /// <summary>
+        /// シナリオファイルの各 key の行を、対応するファイルパスに差し替えた一時シナリオファイルを作成する
+        /// </summary>
+        private string CreateTempScenario(IDictionary<string, string> replacements)
+        {
+            if (scenario?.FilePath == null || replacements == null || replacements.Count == 0) return null;
 
             string source = scenario.FilePath;
             string tempFile = TempScenarioPath();
@@ -266,9 +304,13 @@ namespace BveFileExplorer
 
             for (int i = 0; i < lines.Length; i++)
             {
-                if (IsScenarioKeyLine(lines[i], key))
+                foreach (KeyValuePair<string, string> r in replacements)
                 {
-                    lines[i] = key + " = " + PathUtil.GenerateRelativePath(source, targetFilePath);
+                    if (IsScenarioKeyLine(lines[i], r.Key))
+                    {
+                        lines[i] = r.Key + " = " + PathUtil.GenerateRelativePath(source, r.Value);
+                        break;
+                    }
                 }
             }
 

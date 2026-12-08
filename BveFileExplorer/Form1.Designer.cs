@@ -202,12 +202,14 @@ namespace BveFileExplorer
             this.cbMessageDisp = new System.Windows.Forms.CheckBox();
             this.btnBve5BootChooseVehicle = new System.Windows.Forms.Button();
             this.btnBve5BootChooseMap = new System.Windows.Forms.Button();
+            this.btnBve5BootChooseBoth = new System.Windows.Forms.Button();
             this.btnBve5PathSetting = new System.Windows.Forms.Button();
             this.gbxBve5 = new System.Windows.Forms.GroupBox();
             this.gbxBve6 = new System.Windows.Forms.GroupBox();
             this.btnBve6PathSetting = new System.Windows.Forms.Button();
             this.btnBve6BootChooseVehicle = new System.Windows.Forms.Button();
             this.btnBve6BootChooseMap = new System.Windows.Forms.Button();
+            this.btnBve6BootChooseBoth = new System.Windows.Forms.Button();
             this.btnBootBVE6 = new System.Windows.Forms.Button();
             this.tbSeinarioFileName = new System.Windows.Forms.TextBox();
             this.gbxSenario = new System.Windows.Forms.GroupBox();
@@ -2333,7 +2335,7 @@ namespace BveFileExplorer
             this.btnBootBVE5.Enabled = false;
             this.btnBootBVE5.Location = new System.Drawing.Point(8, 48);
             this.btnBootBVE5.Name = "btnBootBVE5";
-            this.btnBootBVE5.Size = new System.Drawing.Size(166, 42);
+            this.btnBootBVE5.Size = new System.Drawing.Size(166, 33);
             this.btnBootBVE5.TabIndex = 20;
             this.btnBootBVE5.Text = "BVE5を起動";
             this.btnBootBVE5.UseVisualStyleBackColor = true;
@@ -2355,9 +2357,9 @@ namespace BveFileExplorer
             this.btnBve5BootChooseVehicle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBve5BootChooseVehicle.Enabled = false;
-            this.btnBve5BootChooseVehicle.Location = new System.Drawing.Point(8, 96);
+            this.btnBve5BootChooseVehicle.Location = new System.Drawing.Point(8, 85);
             this.btnBve5BootChooseVehicle.Name = "btnBve5BootChooseVehicle";
-            this.btnBve5BootChooseVehicle.Size = new System.Drawing.Size(166, 44);
+            this.btnBve5BootChooseVehicle.Size = new System.Drawing.Size(166, 33);
             this.btnBve5BootChooseVehicle.TabIndex = 20;
             this.btnBve5BootChooseVehicle.Text = "選択車両で起動";
             this.btnBve5BootChooseVehicle.UseVisualStyleBackColor = true;
@@ -2368,13 +2370,26 @@ namespace BveFileExplorer
             this.btnBve5BootChooseMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBve5BootChooseMap.Enabled = false;
-            this.btnBve5BootChooseMap.Location = new System.Drawing.Point(8, 146);
+            this.btnBve5BootChooseMap.Location = new System.Drawing.Point(8, 122);
             this.btnBve5BootChooseMap.Name = "btnBve5BootChooseMap";
-            this.btnBve5BootChooseMap.Size = new System.Drawing.Size(166, 44);
+            this.btnBve5BootChooseMap.Size = new System.Drawing.Size(166, 33);
             this.btnBve5BootChooseMap.TabIndex = 20;
             this.btnBve5BootChooseMap.Text = "選択マップで起動";
             this.btnBve5BootChooseMap.UseVisualStyleBackColor = true;
             this.btnBve5BootChooseMap.Click += new System.EventHandler(this.btnBve5BootChooseMap_Click);
+            // 
+            // btnBve5BootChooseBoth
+            // 
+            this.btnBve5BootChooseBoth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBve5BootChooseBoth.Enabled = false;
+            this.btnBve5BootChooseBoth.Location = new System.Drawing.Point(8, 159);
+            this.btnBve5BootChooseBoth.Name = "btnBve5BootChooseBoth";
+            this.btnBve5BootChooseBoth.Size = new System.Drawing.Size(166, 33);
+            this.btnBve5BootChooseBoth.TabIndex = 20;
+            this.btnBve5BootChooseBoth.Text = "選択車両とマップで起動";
+            this.btnBve5BootChooseBoth.UseVisualStyleBackColor = true;
+            this.btnBve5BootChooseBoth.Click += new System.EventHandler(this.btnBve5BootChooseBoth_Click);
             // 
             // btnBve5PathSetting
             // 
@@ -2393,6 +2408,7 @@ namespace BveFileExplorer
             this.gbxBve5.Controls.Add(this.btnBve5PathSetting);
             this.gbxBve5.Controls.Add(this.btnBve5BootChooseVehicle);
             this.gbxBve5.Controls.Add(this.btnBve5BootChooseMap);
+            this.gbxBve5.Controls.Add(this.btnBve5BootChooseBoth);
             this.gbxBve5.Controls.Add(this.btnBootBVE5);
             this.gbxBve5.Location = new System.Drawing.Point(531, 38);
             this.gbxBve5.Name = "gbxBve5";
@@ -2407,6 +2423,7 @@ namespace BveFileExplorer
             this.gbxBve6.Controls.Add(this.btnBve6PathSetting);
             this.gbxBve6.Controls.Add(this.btnBve6BootChooseVehicle);
             this.gbxBve6.Controls.Add(this.btnBve6BootChooseMap);
+            this.gbxBve6.Controls.Add(this.btnBve6BootChooseBoth);
             this.gbxBve6.Controls.Add(this.btnBootBVE6);
             this.gbxBve6.Location = new System.Drawing.Point(717, 38);
             this.gbxBve6.Name = "gbxBve6";
@@ -2431,9 +2448,9 @@ namespace BveFileExplorer
             this.btnBve6BootChooseVehicle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBve6BootChooseVehicle.Enabled = false;
-            this.btnBve6BootChooseVehicle.Location = new System.Drawing.Point(8, 98);
+            this.btnBve6BootChooseVehicle.Location = new System.Drawing.Point(8, 85);
             this.btnBve6BootChooseVehicle.Name = "btnBve6BootChooseVehicle";
-            this.btnBve6BootChooseVehicle.Size = new System.Drawing.Size(166, 44);
+            this.btnBve6BootChooseVehicle.Size = new System.Drawing.Size(166, 33);
             this.btnBve6BootChooseVehicle.TabIndex = 20;
             this.btnBve6BootChooseVehicle.Text = "選択車両で起動";
             this.btnBve6BootChooseVehicle.UseVisualStyleBackColor = true;
@@ -2444,22 +2461,35 @@ namespace BveFileExplorer
             this.btnBve6BootChooseMap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBve6BootChooseMap.Enabled = false;
-            this.btnBve6BootChooseMap.Location = new System.Drawing.Point(8, 146);
+            this.btnBve6BootChooseMap.Location = new System.Drawing.Point(8, 122);
             this.btnBve6BootChooseMap.Name = "btnBve6BootChooseMap";
-            this.btnBve6BootChooseMap.Size = new System.Drawing.Size(166, 44);
+            this.btnBve6BootChooseMap.Size = new System.Drawing.Size(166, 33);
             this.btnBve6BootChooseMap.TabIndex = 20;
             this.btnBve6BootChooseMap.Text = "選択マップで起動";
             this.btnBve6BootChooseMap.UseVisualStyleBackColor = true;
             this.btnBve6BootChooseMap.Click += new System.EventHandler(this.btnBve6BootChooseMap_Click);
+            // 
+            // btnBve6BootChooseBoth
+            // 
+            this.btnBve6BootChooseBoth.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBve6BootChooseBoth.Enabled = false;
+            this.btnBve6BootChooseBoth.Location = new System.Drawing.Point(8, 159);
+            this.btnBve6BootChooseBoth.Name = "btnBve6BootChooseBoth";
+            this.btnBve6BootChooseBoth.Size = new System.Drawing.Size(166, 33);
+            this.btnBve6BootChooseBoth.TabIndex = 20;
+            this.btnBve6BootChooseBoth.Text = "選択車両とマップで起動";
+            this.btnBve6BootChooseBoth.UseVisualStyleBackColor = true;
+            this.btnBve6BootChooseBoth.Click += new System.EventHandler(this.btnBve6BootChooseBoth_Click);
             // 
             // btnBootBVE6
             // 
             this.btnBootBVE6.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btnBootBVE6.Enabled = false;
-            this.btnBootBVE6.Location = new System.Drawing.Point(8, 50);
+            this.btnBootBVE6.Location = new System.Drawing.Point(8, 48);
             this.btnBootBVE6.Name = "btnBootBVE6";
-            this.btnBootBVE6.Size = new System.Drawing.Size(166, 42);
+            this.btnBootBVE6.Size = new System.Drawing.Size(166, 33);
             this.btnBootBVE6.TabIndex = 20;
             this.btnBootBVE6.Text = "BVE6を起動";
             this.btnBootBVE6.UseVisualStyleBackColor = true;
@@ -2938,12 +2968,14 @@ namespace BveFileExplorer
         private System.Windows.Forms.Button btnBve5BootChooseVehicle;
         private System.Windows.Forms.ComboBox cbxMapFilePath;
         private System.Windows.Forms.Button btnBve5BootChooseMap;
+        private System.Windows.Forms.Button btnBve5BootChooseBoth;
         private System.Windows.Forms.Button btnBve5PathSetting;
         private System.Windows.Forms.GroupBox gbxBve5;
         private System.Windows.Forms.GroupBox gbxBve6;
         private System.Windows.Forms.Button btnAts64OpenDirectory;
         private System.Windows.Forms.Button btnBve6BootChooseVehicle;
         private System.Windows.Forms.Button btnBve6BootChooseMap;
+        private System.Windows.Forms.Button btnBve6BootChooseBoth;
         private System.Windows.Forms.Button btnBootBVE6;
         private System.Windows.Forms.Label lblVehicleVer;
         private System.Windows.Forms.Button btnBve6PathSetting;
